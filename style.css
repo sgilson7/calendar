@@ -1,0 +1,92 @@
+/* The calendar's look. Every button is at least --tap tall and wide
+   (PC-11, 44 CSS px); an "on" button says so by its weight, border and
+   tick, never by colour alone (PC-13). */
+:root {
+  --ink: #1d232a;
+  --paper: #ffffff;
+  --muted: #5a646e;
+  --line: #c9d0d8;
+  --accent: #1d4e89;
+  --soft: #e8eef6;
+  --warn: #8a1c1c;
+  --tap: 2.75rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #e8eaed; --paper: #15181c; --muted: #a9b1ba; --line: #3a424c; --accent: #8db8ee; --soft: #1f2833; --warn: #f0a0a0; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.4 system-ui, -apple-system, sans-serif;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+header, main, footer { max-width: 40rem; margin: 0 auto; padding: 0 0.75rem; }
+header { padding-top: 0.5rem; }
+main { padding-bottom: calc(var(--tap) * 2 + env(safe-area-inset-bottom)); }
+h1 { font-size: 1.35rem; margin: 0.4rem 0; overflow-wrap: anywhere; }
+h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 1rem 0 0.4rem; }
+.row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+.tabs button { flex: 1; }
+
+button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 0.35rem 0.8rem;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+}
+button:disabled { color: var(--muted); border-style: dashed; cursor: default; }
+button.on { border: 2px solid var(--accent); background: var(--soft); font-weight: 700; }
+button.on > .label::before { content: "✓ "; }
+/* A list row says its own state in words (a ticked to-do starts with ✓). */
+.items.list button.on > .label::before { content: none; }
+button .note { font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+#top button, .items.chips button, .items.grid button { align-items: center; text-align: center; }
+
+.items.list { display: flex; flex-direction: column; gap: 0.4rem; }
+.items.list > button, .items.list > .pair > button:first-child { width: 100%; }
+.items.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.items.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+.items.tiles button { min-height: calc(var(--tap) * 2); align-items: center; text-align: center; font-size: 1.1rem; }
+.items.grid { display: grid; grid-template-columns: repeat(7, minmax(var(--tap), 1fr)); gap: 0.25rem; }
+.items.grid button { padding: 0.2rem; }
+.items.grid .head { text-align: center; font-size: 0.8rem; color: var(--muted); }
+.pair { display: flex; gap: 0.4rem; }
+.pair > button:first-child { flex: 1; }
+.pair > .side { align-items: center; }
+.line { padding: 0.5rem 0.8rem; border-left: 4px solid var(--line); display: flex; flex-direction: column; }
+button.line { border-left-width: 4px; width: 100%; }
+.line.google { border-left-style: dashed; }
+.line .note, p.note { font-size: 0.85rem; color: var(--muted); margin: 0.3rem 0; }
+
+#warning:not(:empty) { border: 2px solid var(--warn); color: var(--warn); padding: 0.6rem; border-radius: 0.6rem; font-weight: 600; }
+#warning:empty, #message:empty { display: none; }
+#message { color: var(--warn); }
+
+.field { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem; }
+.field input { font: inherit; font-size: 1.1rem; min-height: var(--tap); padding: 0.4rem 0.6rem; border: 1px solid var(--line); border-radius: 0.6rem; background: var(--paper); color: var(--ink); }
+.field .save { align-items: center; }
+
+footer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom));
+}
+footer:empty { display: none; }
+footer button { flex: 1; align-items: center; text-align: center; font-weight: 600; padding-left: 0.3rem; padding-right: 0.3rem; }

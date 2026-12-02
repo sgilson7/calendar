@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- connect-src 'self' keeps every request on the site that served the
+       page (PC-2); the calendar itself never leaves the device. worker-src
+       'self' allows the one service worker, sw.js. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Calendar</title>
+  <meta name="theme-color" content="#1d4e89">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Calendar">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css?v=c8a13280da9d">
+</head>
+<body data-ready="false">
+  <header>
+    <div id="top" class="row"></div>
+    <h1 id="title"></h1>
+    <div id="tabs" class="row tabs"></div>
+  </header>
+  <main>
+    <p id="warning" role="alert"></p>
+    <p id="message" role="status"></p>
+    <div id="sections"></div>
+    <div id="field"></div>
+  </main>
+  <footer id="bottom" class="row"></footer>
+  <noscript><p>This page needs JavaScript and WebAssembly.</p></noscript>
+  <script type="module" src="app.js?v=c8a13280da9d"></script>
+</body>
+</html>
